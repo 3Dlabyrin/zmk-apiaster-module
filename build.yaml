@@ -18,18 +18,20 @@
 #     artifact-name: corne_left_with_studio
 #
 ---
+---
 include:
   - board: xiao_ble//zmk
     shield: apiaster_left rgbled_adapter
-    artifact-name: apiaster-left-xiao-ble
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    artifact-name: apiaster-left-xiao-ble-studio
   - board: xiao_ble//zmk
     shield: apiaster_right rgbled_adapter
     artifact-name: apiaster-right-xiao-ble
   - board: xiao_ble//zmk
+    shield: settings_reset
+    artifact-name: xiao-ble-reset
+  - board: xiao_ble//zmk
     shield: apiaster_right rgbled_adapter
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
     artifact-name: apiaster-right-xiao-ble-central
-  - board: xiao_ble//zmk
-    shield: settings_reset
-    artifact-name: xiao-ble-reset
-
