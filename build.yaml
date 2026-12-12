@@ -35,3 +35,7 @@ include:
     shield: apiaster_right rgbled_adapter
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
     artifact-name: apiaster-right-xiao-ble-central
+  - board: xiao_ble//zmk
+    shield: apiaster_left rgbled_adapter
+    snippet: zmk-usb-logging
+    artifact-name: apiaster-left-xiao-ble-logging
