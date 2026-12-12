@@ -23,10 +23,11 @@ include:
   - board: xiao_ble//zmk
     shield: apiaster_left rgbled_adapter
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_BT_CTLR_PHY_2M=n
     artifact-name: apiaster-left-xiao-ble-studio
   - board: xiao_ble//zmk
     shield: apiaster_right rgbled_adapter
+    cmake-args: -DCONFIG_BT_CTLR_PHY_2M=n
     artifact-name: apiaster-right-xiao-ble
   - board: xiao_ble//zmk
     shield: settings_reset
