@@ -4,10 +4,10 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: munnich
       url-base: https://github.com/Nick-Munnich
-    - name: caksoylar 
+    - name: caksoylar
       url-base: https://github.com/caksoylar
-    # Additional modules containing boards/shields/custom code can be listed here as well
-    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
+    - name: kot149
+      url-base: https://github.com/kot149
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -16,8 +16,11 @@ manifest:
     - name: zmk-component-rp2040-zero
       remote: munnich
       revision: main
-    - name: zmk-rgbled-widget 
+    - name: zmk-rgbled-widget
       remote: caksoylar
       revision: main
+    - name: zmk-layout-shift
+      remote: kot149
+      revision: v1
   self:
     path: config
