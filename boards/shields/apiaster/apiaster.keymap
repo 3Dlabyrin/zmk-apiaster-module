@@ -47,19 +47,9 @@
         lta: layer_tap_alt {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <350>;
             bindings = <&mo>, <&kp>;
-        };
-    };
-
-    combos {
-        compatible = "zmk,combos";
-        // F3 + F4 の同時押しで ZMK Studio のロックを解除
-        combo_studio_unlock {
-            timeout-ms = <80>;
-            key-positions = <46 47>;
-            bindings = <&studio_unlock>;
         };
     };
 
@@ -72,13 +62,13 @@
 // ------------------------------------------------------------------------------------------------------------
 //         |   1   |   2   |    3    |   4    |   5   |              |  6  |   7    |    8    |   9   |   0   |
 //         |   Q   |   W   |    E    |   R    |   T   |              |  Y  |   U    |    I    |   O   |   P   |
-// |  ESC  | ALT/A | GUI/S | SHIFT/D | CTRL/F |   G   |              |  H  | CTRL/J | SHIFT/K | GUI/L | ALT/; |  BS   |
+// |  TAB  | ALT/A | GUI/S | SHIFT/D | CTRL/F |   G   |              |  H  | CTRL/J | SHIFT/K | GUI/L | ALT/; |  BS   |
 // | CTRL  |   Z   |   X   |    C    |   V    |   B   |              |  N  |   M    |    ,    |   .   |   /   |  DEL  |
 //                       | SPACE | SYM | L-Alt/FUN |  | R-Alt/FUN | NAV | ENTER |
             bindings = <
           &kp N1     &kp N2     &kp N3      &kp N4      &kp N5                      &kp N6    &kp N7      &kp N8      &kp N9     &kp N0
           &kp Q      &kp W      &kp E       &kp R       &kp T                       &kp Y     &kp U       &kp I       &kp O      &kp P
-&kp ESC   &hl LALT A &hl LGUI S &hl LSHFT D &hl LCTRL F &kp G                       &kp H     &hr RCTRL J &hr RSHFT K &hr RGUI L &hr RALT SEMI &kp BSPC
+&kp TAB   &hl LALT A &hl LGUI S &hl LSHFT D &hl LCTRL F &kp G                       &kp H     &hr RCTRL J &hr RSHFT K &hr RGUI L &hr RALT SEMI &kp BSPC
 &kp LCTRL &kp Z      &kp X      &kp C       &kp V       &kp B                       &kp N     &kp M       &kp COMMA   &kp DOT    &kp FSLH      &kp DEL
                                     &kp SPACE &mo SYM &lta FUN LALT   &lta FUN RALT &mo NAV &kp RET
             >;
@@ -88,16 +78,16 @@
         sym_layer {
             display-name = "sym";
 // ------------------------------------------------------------------------------------------------------------
-//                                                                      |  '  |   "    |    \    |       |       |
+//                                                                      |  '  |   "    |         |       |       |
 //         |   !   |   @   |    #    |   $    |   %   |              |  ^  |   &    |    *    |   (   |   )   |
-// |       |   1   |   2   |    3    |   4    |   5   |              |  -  |   =    |    [    |   ]   |   /   |       |
-// |       |   6   |   7   |    8    |   9    |   0   |              |  _  |   +    |    {    |   }   |   |   |       |
+// |  ESC  |   1   |   2   |    3    |   4    |   5   |              |  -  |   =    |    [    |   ]   |   /   |   ?   |
+// |       |   6   |   7   |    8    |   9    |   0   |              |  _  |   +    |    {    |   }   |   \   |   |   |
 // 「/」は KP_DIVIDE(テンキーの/)。AutoHotkeyの大西配列の置き換えに巻き込まれないため。
             bindings = <
-          &trans     &trans     &trans      &trans      &trans                      &kp SQT   &kp DQT     &kp BSLH    &trans     &trans
+          &trans     &trans     &trans      &trans      &trans                      &kp SQT   &kp DQT     &trans     &trans     &trans
           &kp EXCL   &kp AT     &kp HASH    &kp DLLR    &kp PRCNT                   &kp CARET &kp AMPS    &kp ASTRK   &kp LPAR   &kp RPAR
-&trans    &kp N1     &kp N2     &kp N3      &kp N4      &kp N5                      &kp MINUS &kp EQUAL   &kp LBKT    &kp RBKT   &kp KP_DIVIDE &trans
-&trans    &kp N6     &kp N7     &kp N8      &kp N9      &kp N0                      &kp UNDER &kp PLUS    &kp LBRC    &kp RBRC   &kp PIPE      &trans
+&kp ESC   &kp N1     &kp N2     &kp N3      &kp N4      &kp N5                      &kp MINUS &kp EQUAL   &kp LBKT    &kp RBKT   &kp KP_DIVIDE &kp QMARK
+&trans    &kp N6     &kp N7     &kp N8      &kp N9      &kp N0                      &kp UNDER &kp PLUS    &kp LBRC    &kp RBRC   &kp BSLH      &kp PIPE
                                     &trans &trans &trans   &trans &trans &trans
             >;
         };
@@ -107,13 +97,13 @@
             display-name = "fun";
 // ------------------------------------------------------------------------------------------------------------
 //         |  F1   |  F2   |   F3    |   F4   |  F5   |              |  BS |   7    |    8    |   9   |   /   |
-// |  TAB  |  F6   |  F7   |   F8    |   F9   |  F10  |              |  0  |   4    |    5    |   6   |   *   |   +   |
+// |       |  F6   |  F7   |   F8    |   F9   |  F10  |              |  0  |   4    |    5    |   6   |   *   |   +   |
 // |(CTRL) |  F11  |  F12  |         |        |       |              |  .  |   1    |    2    |   3   |   -   | ENTER |
 // 数字は普通の数字キー、記号はテンキーの記号キー。小数点 KP_DOT は NumLock がオンのときだけ「.」になる。
             bindings = <
           &trans     &trans     &trans      &trans      &trans                      &trans    &trans      &trans      &trans     &trans
           &kp F1     &kp F2     &kp F3      &kp F4      &kp F5                      &kp BSPC  &kp N7      &kp N8      &kp N9     &kp KP_DIVIDE
-&kp TAB   &kp F6     &kp F7     &kp F8      &kp F9      &kp F10                     &kp N0    &kp N4      &kp N5      &kp N6     &kp KP_MULTIPLY &kp KP_PLUS
+&trans    &kp F6     &kp F7     &kp F8      &kp F9      &kp F10                     &kp N0    &kp N4      &kp N5      &kp N6     &kp KP_MULTIPLY &kp KP_PLUS
 &trans    &kp F11    &kp F12    &none       &none       &none                       &kp KP_DOT &kp N1     &kp N2      &kp N3     &kp KP_MINUS    &kp RET
                                     &trans &mo SYM &trans   &trans &mo NAV &trans
             >;
@@ -125,7 +115,7 @@
 // ------------------------------------------------------------------------------------------------------------
 //         | BT 0  | BT 1  |  BT 2   |  BT 3  |  BT 4 |              | PgUp| Home   |    ↑    |  End  | PgDn  |
 // | RESET | BTCLR |       |         |        |       |              |     |   ←    |    ↓    |   →   |       | RESET |
-// | BOOT  |STUDIO | MUTE  |  VOL-   |  VOL+  |       |              |     |        |         |       |       | BOOT  |
+// | BOOT  |STUDIO | MUTE  |  VOL-   |  VOL+  |       |              |     |        |         |       |STUDIO | BOOT  |
 // リセットと書き込みモードは、押した側の半分が対象。
             bindings = <
           &trans     &trans     &trans      &trans      &trans                      &trans    &trans      &trans      &trans     &trans
